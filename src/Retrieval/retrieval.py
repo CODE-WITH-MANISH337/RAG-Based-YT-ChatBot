@@ -7,7 +7,5 @@ class Retrieval:
             search_type="mmr",
             search_kwargs={"k":K,"lambda_multi":0.5}
         )    
-    def retrive(self,query):
-        result=self.retriever.invoke(query)
-        return result
+    
 

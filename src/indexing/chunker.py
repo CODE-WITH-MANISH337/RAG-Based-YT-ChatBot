@@ -8,7 +8,6 @@ class Splitter:
             chunk_overlap=CHUNK_OVERLAP
         )
     def split(self,document_obj):
-        self.chunks=self.splitter.split_documents([document_obj])    
-        return self.chunks
+        return self.splitter.split_documents([document_obj])
     def info(self):
         print(f'No of chunks {len(self.chunks)} Using recursive text splitter ')
