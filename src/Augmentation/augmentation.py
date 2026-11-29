@@ -1,7 +1,7 @@
 from langchain_core.prompts import PromptTemplate
 
 
-class augmentated:
+class PromptBuilder:
     def __init__(self):
         self.prompt=PromptTemplate(
             template="""
@@ -10,7 +10,7 @@ You are a helpful assistant.
       If the context is insufficient, just say you don't know.
 
       {context}
-      Question: {question}""",
+      Question: {question}""",  
       input_variables=['context','question']
         )
     @staticmethod    
