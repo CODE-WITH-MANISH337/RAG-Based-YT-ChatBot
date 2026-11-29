@@ -56,7 +56,6 @@ yt-chabot/
 ├── main.py          # RAGPipeline
 ├── run.py           # start here
 ├── requirements.txt
-├── .env             # your API key (not uploaded to GitHub)
 └── README.md
 ```
 
