@@ -134,16 +134,6 @@ All settings are in `src/config.py`:
 | `Embedding_model` | `gemini-embedding-001` | Gemini embedding model |
 | `Chat_model` | `gemini-2.5-flash` | Gemini chat model |
 
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `404 NOT_FOUND` for the embedding model | Check the spelling: `gemini-embedding-001` (two d's) |
-| `No module named 'faiss'` | Run `pip install faiss-cpu` |
-| `No transcript available` | The video has no captions, or none in English or Hindi. Try another video |
-| `ModuleNotFoundError: src` | Run the command from the project root folder |
-| Authentication error | Check that `.env` contains a valid `GOOGLE_API_KEY` |
-
 ## Limitations
 
 - Works only for videos that have a transcript
