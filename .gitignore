@@ -1,3 +1,4 @@
 .env
-__pycache__
-Langvenv
+__pycache__/
+Langvenv/
+.vscode/
