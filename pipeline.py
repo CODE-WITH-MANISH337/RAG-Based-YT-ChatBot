@@ -6,7 +6,7 @@ from src.Retrieval.retrieval import Retrieval
 from src.Augmentation.augmentation import PromptBuilder
 from src.Generation.generation import Generation
 from langchain_core.runnables import RunnableParallel, RunnableLambda,RunnablePassthrough
-from langchain_core.output_parsers import StrOutputParsers
+from langchain_core.output_parsers import StrOutputParser
 
 class RAGPipeline:
     def __init__(self,video_id):
@@ -15,8 +15,9 @@ class RAGPipeline:
         self.embedding=Embedder()
         self.indexer=Indexer(embedding=self.embedding.model)
         self.generation=Generation()  
-        self.parser=StrOutputParsers()      
+        self.parser=StrOutputParser()      
         self.prompt_builder=PromptBuilder()
+        self.chain=None
     def build(self):
         document_obj=self.document_loader.load()
         chunks=self.chunker.split(document_obj=document_obj)
@@ -25,7 +26,7 @@ class RAGPipeline:
         retriever=Retrieval(store).retriever
         self.chain=(
             RunnableParallel({
-            "content":retriever | RunnableLambda(self.prompt_builder.format_docs),
+            "context":retriever | RunnableLambda(self.prompt_builder.format_docs),
             "question":RunnablePassthrough()
         })
         |self.prompt_builder.prompt 
@@ -34,7 +35,7 @@ class RAGPipeline:
         )
     def ask(self,question):
         if self.chain is None:
-            raise RuntimeError("Call build () before stream()")
+            raise RuntimeError("Call build () before ask()")
 
         return self.chain.invoke(question)
 
@@ -42,7 +43,7 @@ class RAGPipeline:
         if self.chain is None:
             raise RuntimeError("Call build () before stream()")
         
-        return self.chain.invoke(question)
+        return self.chain.stream(question)
             
 
 

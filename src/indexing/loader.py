@@ -6,7 +6,7 @@ class DocumentLoader:
         self.video_id=video_id
     def load(self):
         try:
-            transcript_list=YouTubeTranscriptApi(self.video_id,language=['en','hi']) 
+            transcript_list=YouTubeTranscriptApi().fetch(self.video_id,languages=['en','hi']) 
         except TranscriptsDisabled:
             raise ValueError("Unable to Load the transcript try with different video")
         transcript=" ".join(chunk.text for chunk in transcript_list)
